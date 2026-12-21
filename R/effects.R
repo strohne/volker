@@ -747,9 +747,11 @@ effect_metrics_one_grouped <- function(data, col, cross, method = "lm", adjust =
   # t.test
   if ("t.test" %in% method) {
 
-    if (length(unique(lm_data$uv)) != 2) {
-      stop("Check your parameters: the t.test method is only allowed for comparing two groups.")
-    }
+    check_is_binary(
+      lm_data,
+      tidyselect::all_of("uv"),
+      msg = "Check your parameters: the t.test method is only allowed for comparing two groups."
+    )
 
     stats_shapiro <- stats::shapiro.test(lm_data$av)
     stats_levene <- car::leveneTest(lm_data$av, group = lm_data$uv)
@@ -1433,13 +1435,18 @@ effect_metrics_items_cor_items <- function(data, cols, cross, method = "pearson"
 #' @keywords internal
 #'
 #' @param fit Result of a \code{\link[stats:lm]{lm}} call.
-#' @author Created with the help of ChatGPT.
 #' @return A tibble with regression parameters.
 tidy_lm_levels <- function(fit) {
   lm_tidy <- broom::tidy(fit, conf.int = TRUE)
-  lm_tidy <- dplyr::left_join(lm_tidy, get_betas(fit), by = "term")
 
-  lm_data <- fit$model
+  if (inherits(fit, "glm")) {
+    lm_tidy <- lm_tidy |>
+      dplyr::mutate(odds_ratio = exp(.data$estimate))
+  } else {
+    lm_tidy <- dplyr::left_join(lm_tidy, get_betas(fit), by = "term")
+  }
+
+  lm_data <- fit$model[-1]
 
   # Work through each factor in the model frame
   for (var in names(lm_data)) {

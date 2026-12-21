@@ -222,6 +222,20 @@ report_metrics <- function(data, cols, cross = NULL, metric = FALSE, interaction
 #' @param effect Whether to report statistical tests and effect sizes. See \link{effect_counts} for further parameters.
 #' @param numbers The numbers to print on the bars: "n" (frequency), "p" (percentage) or both.
 #'                Set to NULL to remove numbers.
+#' @param model Set to `TRUE` for multivariable models if you don't provide your model as a formula.
+#'              The dependent variable must be provided in the first parameter (cols).
+#'              Independent categorical variables are provided in the second parameter (cross),
+#'              which supports tidy column selections or vectors of multiple columns.
+#'              Independent metric variables are provided in the metric parameter
+#'              as tidy column selections or vectors of multiple columns.
+#'              Interaction terms are provided in the interactions parameter and passed to the model functions.
+#'              A binary categorical dependent variable yields a logistic regression
+#'              (\code{stats::\link[stats:glm]{glm}} with a binomial family),
+#'              a metric dependent variable yields a linear regression.
+#'              Instead of providing the model variables as cols, cross, metric and interactions parameters,
+#'              you can pass a model formula compatible with \code{stats::\link[stats:glm]{glm}} to the cols parameter.
+#'              See \link{model_counts_tab}, \link{model_counts_plot} and \link{add_model} for further options.
+#' @param interactions When model is set to `TRUE`, a vector of interaction effects to calculate. Will be passed to `add_model()`.
 #' @param title A character providing the heading or TRUE (default) to output a heading.
 #'               Classes for tabset pills will be added.
 #' @param close Whether to close the last tab (default value TRUE) or to keep it open.
@@ -237,10 +251,45 @@ report_metrics <- function(data, cols, cross = NULL, metric = FALSE, interaction
 #' report_counts(data, sd_gender)
 #'
 #' @export
-report_counts <- function(data, cols, cross = NULL, metric = FALSE, ids = NULL, agree = FALSE, index = FALSE, clusters = FALSE, effect = FALSE, numbers = NULL, title = TRUE, close = TRUE, clean = TRUE, ...) {
+report_counts <- function(data, cols, cross = NULL, metric = FALSE, ids = NULL, agree = FALSE, index = FALSE, clusters = FALSE, model = FALSE, effect = FALSE, numbers = NULL, interactions = NULL, title = TRUE, close = TRUE, clean = TRUE, ...) {
 
   if (clean) {
     data <- data_clean(data, clean)
+  }
+
+  col_q <- rlang::enquo(cols)
+  fun_mode <- rlang::quo_is_call(col_q, "~")
+
+  # Formula mode
+  if (fun_mode) {
+    terms <- .extract_terms_from_formula(rlang::eval_tidy(col_q), data)
+
+    model <- TRUE
+    cols <- rlang::sym(terms$lhs)
+    cross <- NULL
+  }
+  # Tidyselect mode
+  else {
+    cols <- rlang::enquo(cols)
+    cross <- rlang::enquo(cross)
+
+    if (model) {
+      if ((!rlang::quo_is_symbol(rlang::enquo(metric)) && rlang::as_label(rlang::enquo(metric)) == "FALSE")) {
+        metric <- NULL
+      }
+
+      terms <- list(
+        categorical = rlang::enquo(cross),
+        metric = rlang::enquo(metric),
+        interactions = rlang::enquo(interactions)
+      )
+    }
+  }
+
+  # For modeling: Only show descriptives of outcome variable
+  if (model) {
+    cross <- NULL
+    metric <- FALSE
   }
 
   chunks <- list()
@@ -294,6 +343,21 @@ report_counts <- function(data, cols, cross = NULL, metric = FALSE, ids = NULL, 
     agree <- ifelse(agree == TRUE, "reliability", agree)
     agr <- .report_agr(data, {{ cols }}, {{ cross }}, {{ ids }}, method = agree, clean = TRUE, ...)
     chunks <- append(chunks, agr)
+  }
+
+  # Add model
+  if (!any(isFALSE(model))) {
+    mdl <- .report_mdl(
+      data,
+      !!cols,
+      categorical = !!terms$categorical,
+      metric = !!terms$metric,
+      interactions = !!terms$interactions,
+      method = "binomial",
+      ...,
+      title = plot_title
+    )
+    chunks <- append(chunks, mdl)
   }
 
   # Close tabs
@@ -468,20 +532,27 @@ report_counts <- function(data, cols, cross = NULL, metric = FALSE, ids = NULL, 
 #' @param categorical A tidy column selection holding independet categorical variables.
 #' @param metric A tidy column selection holding independent metric variables.
 #' @param interactions A vector of interaction effects to calculate, passed to `add_model()`.
+#' @param method The regression method to use. Either "lm" (default), "binomial".
 #' @param title Add a plot title (default = TRUE).
 #' @return A list containing a table and a plot volker report chunk.
-.report_mdl <- function(data, cols, categorical = NULL, metric = NULL, interactions = NULL, ..., title = TRUE) {
+.report_mdl <- function(data, cols, categorical = NULL, metric = NULL, interactions = NULL, method = "lm", title = TRUE, ...) {
   chunks <- list()
 
-  scores <- add_model(data, !!enquo(cols), !!enquo(categorical), !!enquo(metric), !!enquo(interactions), newcol = ".prd", ...)
+  scores <- add_model(data, !!enquo(cols), !!enquo(categorical), !!enquo(metric), !!enquo(interactions), newcol = ".prd", method = method, ...)
   newcol <- setdiff(colnames(scores), colnames(data))
 
-  plt <- model_plot(scores, tidyselect::all_of(newcol),  ...)
+  # Dispatch on the outcome type: logistic regression for categorical targets,
+  # linear regression for metric targets.
+  if (!is.null(attr(scores[[newcol]], "glm.fit"))) {
+    plt <- model_counts_plot(scores, tidyselect::all_of(newcol),  ...)
+    tab <- model_counts_tab(scores, tidyselect::all_of(newcol), ...)
+  } else {
+    plt <- model_plot(scores, tidyselect::all_of(newcol),  ...)
+    tab <- model_tab(scores, tidyselect::all_of(newcol), ...)
+  }
+
   chunks <- .add_to_vlkr_rprt(plt, chunks, "Model: Plot")
-
-  tab <- model_tab(scores, tidyselect::all_of(newcol), ...)
-  chunks <- .add_to_vlkr_rprt(tab ,chunks, "Model: Table")
-
+  chunks <- .add_to_vlkr_rprt(tab, chunks, "Model: Table")
 
   chunks
 }

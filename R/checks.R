@@ -132,6 +132,34 @@ check_is_numeric <- function(data, cols, msg = NULL) {
   TRUE
 }
 
+#' Check whether a column selection is binary
+#'
+#' @keywords internal
+#'
+#' @param data A data frame.
+#' @param cols A tidyselection of columns.
+#' @param msg A custom error message if the check fails.
+#' @return Boolean. Whether all selected columns are binary.
+check_is_binary <- function(data, cols, msg = NULL) {
+
+  cols <- tidyselect::eval_select(expr = rlang::enquo(cols), data = data)
+  vals <- dplyr::select(data, tidyselect::all_of(cols))
+
+  all_binary <- all(sapply(vals, function(column) {
+    dplyr::n_distinct(column, na.rm = TRUE) == 2
+  }))
+
+  if (!all_binary) {
+    msg <- dplyr::coalesce(
+      msg,
+      "The column selection must contain exactly two categories per column."
+    )
+    stop(msg, call. = FALSE)
+  }
+
+  TRUE
+}
+
 #' Check whether a column selection is categorical
 #'
 #' @keywords internal

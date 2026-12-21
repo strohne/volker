@@ -20,3 +20,5 @@ inst/rmarkdown/templates/**/*.html
 !vignettes/introduction_cache/
 !tests/testthat/_markdown/reports_cache/
 docs
+.posit/assistant
+.rds

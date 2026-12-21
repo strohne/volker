@@ -1,8 +1,8 @@
 ---
-title: "Linear modeling: Multivariable regression"
+title: "Multivariable regression: Linear and logistic models"
 output: volker::html_report
 vignette: >
-  %\VignetteIndexEntry{Effects}
+  %\VignetteIndexEntry{Models}
   %\VignetteEncoding{UTF-8}
   %\VignetteEngine{knitr::rmarkdown}
 editor_options: 
@@ -146,3 +146,114 @@ report_metrics(data, use_work, prd_use_work, metric = TRUE, jitter = TRUE)
 
 ```
 
+# Logistic regression
+
+While linear regression is used to explain metric outcomes,
+logistic regression is used to explain categorical outcomes.
+
+The report_counts-method generates everything needed for a
+binary logistic regression model. Currently, only dependent
+variables with two categories are supported.
+
+The syntax is the same as for linear regression:
+
+- Provide the dependent variable as the second parameter.
+- Use the cross parameter for categorical independent variables.
+- Use the metric parameter for metric independent variables.
+- Set model to TRUE.
+- Optionally, set diagnostics to TRUE to inspect model performance.
+
+
+## Binary dependent variable
+
+For demonstration purposes, we split the use of ChatGPT at work
+into two groups based on the median.
+
+```{r echo=TRUE}
+data_logistic <- data |>
+  mutate(
+    use_work_group = factor(
+      dplyr::if_else(
+        use_work > median(use_work, na.rm = TRUE),
+        "Above median",
+        "At or below median"
+      ),
+      levels = c("At or below median", "Above median")
+    )
+  )
+```
+
+We use gender, age and the private use of ChatGPT
+to explain membership in the group with higher use at work.
+
+```{r echo=TRUE}
+report_counts(
+  data_logistic,
+  use_work_group,
+  cross = sd_gender,
+  metric = c(sd_age, use_private),
+  model = TRUE,
+  diagnostics = TRUE
+)
+```
+
+
+## The formula interface
+
+As with linear regression, the same model can be specified
+using the formula interface.
+
+```{r echo=TRUE}
+data_logistic |>
+  report_counts(
+    use_work_group ~ sd_gender + sd_age + use_private
+  )
+```
+
+## Interpreting model results
+
+The regression coefficients express changes in log odds.
+For easier interpretation, odds ratios are reported as well.
+
+- An odds ratio of 1 indicates no change in odds.
+- An odds ratio greater than 1 indicates increasing odds.
+- An odds ratio smaller than 1 indicates decreasing odds.
+
+Instead of the R squared used in linear regression,
+McFadden's and Nagelkerke's pseudo R squared are reported.
+
+The ROC curve illustrates the relationship between sensitivity
+and the false positive rate across classification thresholds.
+The area under the curve (AUC) summarizes the model's ability
+to distinguish between the two outcome categories.
+
+
+## Add predicted probabilities to data frame
+
+To use the predicted probabilities, first add the model.
+Set the method parameter to "binomial" for logistic regression.
+
+```{r echo=TRUE}
+data_logistic <- data_logistic |>
+  add_model(
+    use_work_group ~ sd_gender + sd_age + use_private,
+    method = "binomial"
+  )
+
+model_counts_tab(data_logistic, prd_use_work_group)
+model_counts_plot(data_logistic, prd_use_work_group)
+```
+
+The predicted values represent probabilities of belonging to
+the second outcome category and range from 0 to 1.
+
+After adding predicted probabilities, you can use them
+as any other metric column.
+
+```{r echo=TRUE}
+report_metrics(
+  data_logistic,
+  prd_use_work_group,
+  use_work_group
+)
+```
