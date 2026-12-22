@@ -10,6 +10,7 @@ add_model(
   categorical = NULL,
   metric = NULL,
   interactions = NULL,
+  method = "lm",
   newcol = NULL,
   labels = TRUE,
   clean = TRUE,
@@ -19,7 +20,7 @@ add_model(
 \arguments{
 \item{data}{A tibble.}
 
-\item{col}{The target column holding metric values or a model formula.
+\item{col}{The target column holding metric or binary values or a model formula.
 If you provide a formula, skip the parameters for independent variables.}
 
 \item{categorical}{A tidy column selection holding categorical variables.}
@@ -31,6 +32,8 @@ Each interaction effect should be provided as multiplication of the variables.
 The interaction effect can be provided as character value (e.g. \code{c("sd_gender * adopter")})
 or as unquoted column names (e.g. \code{c(sd_gender * adopter)}).}
 
+\item{method}{The regression method to use. Either "lm" (default), "binomial".}
+
 \item{newcol}{Name of the new column with predicted values.
 Set to NULL (default) to use the outcome variable name, prefixed with "prd_".}
 
@@ -41,15 +44,19 @@ Set to NULL (default) to use the outcome variable name, prefixed with "prd_".}
 \item{...}{Placeholder to allow calling the method with unused parameters from \link{effect_metrics}.}
 }
 \value{
-The input tibble with one additional column.
-The new column will have an attribute "lm.fit" with the fit model.
+The input tibble with an additional column containing predicted
+values for the cases included in the model.
+For logistic regression, the predicted values are probabilities.
+The new column contains the fitted model as an attribute:
+"lm.fit" for linear regression or "glm.fit" for logistic regression.
 }
 \description{
 You can either provide variables in dedicated parameters or use a formula.
 
-The regression output comes from \code{stats::\link[stats:lm]{lm}}.
-The effect sizes are calculated by \code{heplots::\link[heplots:etasq]{etasq}}.
-The variance inflation is calculated by \code{car::\link[car:vif]{vif}}.
+#' Linear regression models are calculated using
+\code{stats::\link[stats:lm]{lm}}.
+Logistic regression models are calculated using
+\code{stats::\link[stats:glm]{glm}} with a binomial family.
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
 }

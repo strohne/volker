@@ -2,7 +2,6 @@
 % Please edit documentation in R/model.R
 \name{model_metrics_tab}
 \alias{model_metrics_tab}
-\alias{model_tab}
 \title{Output a regression table with estimates and macro statistics
 for multiple categorical or metric independent variables}
 \usage{
@@ -13,6 +12,7 @@ model_metrics_tab(
   metric = NULL,
   interactions = NULL,
   adjust = "fdr",
+  method = "lm",
   labels = TRUE,
   clean = TRUE,
   ...
@@ -23,7 +23,7 @@ model_metrics_tab(
 
 \item{col}{The target column holding metric values.}
 
-\item{categorical}{A tidy column selection holding independet categorical variables.}
+\item{categorical}{A tidy column selection holding independent categorical variables.}
 
 \item{metric}{A tidy column selection holding independent metric variables.}
 
@@ -35,6 +35,8 @@ Example: \code{c(sd_gender * adopter)}.}
 Thus, p values need to be adjusted according to the number of tests.
 Set a method supported by  \code{stats::\link[stats:p.adjust]{p.adjust}},
 e.g. "fdr" (the default) or "bonferroni". Disable adjustment with FALSE.}
+
+\item{method}{The regression method to use. Either "lm" (default), "binomial".}
 
 \item{labels}{If TRUE (default) extracts labels from the attributes, see \link{codebook}.}
 

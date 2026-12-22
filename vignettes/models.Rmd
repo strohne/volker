@@ -20,7 +20,7 @@ library(volker)
 
 # Load data 
 data <- volker::chatgpt
-data <- filter(data, sd_gender != "diverse") 
+data <- filter(data, sd_gender != "diverse")  
 ```
 
 ## One categorical and one metric independent variable
@@ -240,8 +240,9 @@ data_logistic <- data_logistic |>
     method = "binomial"
   )
 
-model_counts_tab(data_logistic, prd_use_work_group)
-model_counts_plot(data_logistic, prd_use_work_group)
+model_tab(data_logistic, prd_use_work_group)
+model_plot(data_logistic, prd_use_work_group)
+
 ```
 
 The predicted values represent probabilities of belonging to

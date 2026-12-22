@@ -1,3 +1,184 @@
+#' Regression model tables and plots
+#'
+#' @description
+#' Calculate and report regression models with categorical and metric
+#' independent variables.
+#'
+#' Currently, two regression methods are supported:
+#' - `lm`: Linear regression for metric outcomes.
+#' - `binomial`: Logistic regression for binary categorical outcomes.
+#'
+#' The regression models are calculated using \code{\link{add_model}}.
+#' If the selected column already contains a fitted model, the stored
+#' model and its regression method are used.
+#'
+#' `r lifecycle::badge("experimental")`
+#'
+#' @param data A tibble.
+#' @param col The target column or a column containing predicted values
+#'            added by \code{\link{add_model}}.
+#' @param categorical A tidy column selection holding independent
+#'                    categorical variables.
+#' @param metric A tidy column selection holding independent
+#'               metric variables.
+#' @param interactions A vector of interaction effects to calculate.
+#'                     Example: `c(sd_gender * sd_age)`.
+#' @param adjust The method used to adjust p values, see \link{adjust_p}.
+#' @param diagnostics If TRUE, include diagnostic plots.
+#' @param labels If TRUE (default) extracts labels from the attributes,
+#'               see \link{codebook}.
+#' @param clean Prepare data by \link{data_clean}.
+#' @param method The regression method. Either "lm" (default) or "binomial".
+#'               If a fitted model is available, its method is used instead.
+#' @param ... Other parameters passed to the respective model function.
+#'
+#' @return A volker list object containing regression tables or plots.
+#'
+#' @seealso \link{add_model}, \link{report_metrics}, \link{report_counts}
+#'
+#' @examples
+#' library(volker)
+#' data <- filter(volker::chatgpt, sd_gender != "diverse")
+#'
+#' # Linear regression
+#' model_tab(data, use_work, categorical = sd_gender, metric = sd_age)
+#'
+#' # Logistic regression
+#' model_tab(data, sd_gender, metric = sd_age, method = "binomial")
+#'
+#' # Use a previously fitted model
+#' scores <- add_model(data, sd_gender ~ sd_age, method = "binomial")
+#' model_plot(scores, prd_sd_gender)
+#'
+#' @export
+model_tab <- function(data, col, categorical = NULL,
+                      metric = NULL, interactions = NULL,
+                      adjust = "fdr", labels = TRUE,
+                      clean = TRUE, method = "lm", ...) {
+
+  # Get stored model
+  fit <- .model_fit(data, {{ col }})
+
+  # Determine method
+  if (inherits(fit, "glm")) {
+    method <- fit$family$family
+  } else if (inherits(fit, "lm")) {
+    method <- "lm"
+  }
+
+  check_is_param(method, c("lm", "binomial"))
+
+  # Select table function
+  if (method == "lm") {
+    fun <- model_metrics_tab
+  } else if (method == "binomial") {
+    fun <- model_counts_tab
+  }
+
+  fun(
+    data, {{ col }},
+    categorical = {{ categorical }},
+    metric = {{ metric }},
+    interactions = {{ interactions }},
+    adjust = adjust,
+    method = method,
+    labels = labels,
+    clean = clean,
+    ...
+  )
+}
+
+
+#' Regression model plots
+#'
+#' @description
+#' Calculate and report regression models with categorical and metric
+#' independent variables.
+#'
+#' Currently, two regression methods are supported:
+#' - `lm`: Linear regression for metric outcomes.
+#' - `binomial`: Logistic regression for binary categorical outcomes.
+#'
+#' The regression models are calculated using \code{\link{add_model}}.
+#' If the selected column already contains a fitted model, the stored
+#' model and its regression method are used.
+#'
+#' `r lifecycle::badge("experimental")`
+#'
+#' @param data A tibble.
+#' @param col The target column or a column containing predicted values
+#'            added by \code{\link{add_model}}.
+#' @param categorical A tidy column selection holding independent
+#'                    categorical variables.
+#' @param metric A tidy column selection holding independent
+#'               metric variables.
+#' @param interactions A vector of interaction effects to calculate.
+#'                     Example: `c(sd_gender * sd_age)`.
+#' @param adjust The method used to adjust p values, see \link{adjust_p}.
+#' @param diagnostics If TRUE, include diagnostic plots.
+#' @param labels If TRUE (default) extracts labels from the attributes,
+#'               see \link{codebook}.
+#' @param clean Prepare data by \link{data_clean}.
+#' @param method The regression method. Either "lm" (default) or "binomial".
+#'               If a fitted model is available, its method is used instead.
+#' @param ... Other parameters passed to the respective model function.
+#'
+#' @return A volker list object containing regression tables or plots.
+#'
+#' @seealso \link{add_model}, \link{report_metrics}, \link{report_counts}
+#'
+#' @examples
+#' library(volker)
+#' data <- filter(volker::chatgpt, sd_gender != "diverse")
+#'
+#' # Linear regression
+#' model_plot(data, use_work, categorical = sd_gender, metric = sd_age)
+#'
+#' # Logistic regression
+#' model_plot(data, sd_gender, metric = sd_age, method = "binomial")
+#'
+#' # Use a previously fitted model
+#' scores <- add_model(data, sd_gender ~ sd_age, method = "binomial")
+#' model_plot(scores, prd_sd_gender)
+#'
+#' @export
+model_plot <- function(data, col, categorical = NULL,
+                       metric = NULL, interactions = NULL,
+                       diagnostics = FALSE, labels = TRUE,
+                       clean = TRUE, method = "lm", ...) {
+
+  # Get stored model
+  fit <- .model_fit(data, {{ col }})
+
+  # Determine method
+  if (inherits(fit, "glm")) {
+    method <- fit$family$family
+  } else if (inherits(fit, "lm")) {
+    method <- "lm"
+  }
+
+  check_is_param(method, c("lm", "binomial"))
+
+  # Select plot function
+  if (method == "lm") {
+    fun <- model_metrics_plot
+  } else if (method == "binomial") {
+    fun <- model_counts_plot
+  }
+
+  fun(
+    data, {{ col }},
+    categorical = {{ categorical }},
+    metric = {{ metric }},
+    interactions = {{ interactions }},
+    diagnostics = diagnostics,
+    method = method,
+    labels = labels,
+    clean = clean,
+    ...
+  )
+}
+
 #' Output a regression table with estimates and macro statistics
 #' for multiple categorical or metric independent variables
 #'
@@ -39,7 +220,6 @@
 #'   model_metrics_tab(use_work, categorical = c(sd_gender, adopter), metric = sd_age)
 #'
 #' @export
-#' @aliases model_tab
 #' @importFrom rlang .data
 model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, adjust = "fdr", method = "lm", labels = TRUE, clean = TRUE, ...) {
 
@@ -48,9 +228,9 @@ model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, inte
   # Check: if model was not yet calculated, add it and recall model_metrics_tab() on the new column
   if (is.null(fit)) {
 
-    interactions <- .model_interactions(rlang::enexpr(interactions))
+    interactions <- .interactions_to_text(rlang::enquo(interactions))
 
-    scores <- add_model(data, {{ col }}, {{ categorical }}, {{ metric }}, !!interactions, labels = labels, clean = clean, ...)
+    scores <- add_model(data, {{ col }}, {{ categorical }}, {{ metric }}, !!interactions, method = method, labels = labels, clean = clean, ...)
 
     newcol <- setdiff(colnames(scores), colnames(data))
     result <- model_metrics_tab(scores, tidyselect::all_of(newcol), adjust = adjust, labels = labels, clean = clean, ...)
@@ -73,19 +253,7 @@ model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, inte
   lm_effects <- lm_effects %>%
     adjust_p("p", method = adjust)
 
-  if (nrow(lm_effects) > 2) {
-
-
-    lm_vif <- suppressMessages(car::vif(fit, type = "terms") )|>
-      tibble::as_tibble(rownames = "Item") |>
-      dplyr::select(-tidyselect::any_of("Df"))
-
-    if ("value" %in% colnames(lm_vif)) {
-      colnames(lm_vif)[colnames(lm_vif) == "value"] <- "VIF"
-    }
-
-    lm_effects <- dplyr::left_join(lm_effects, lm_vif, by = "Item")
-  }
+  lm_effects <- .model_vif(fit, lm_effects)
 
   # Regression model statistics
   lm_model <- broom::glance(fit) |>
@@ -152,11 +320,10 @@ model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, inte
 #'   model_metrics_plot(use_work, categorical = c(sd_gender, adopter), metric = sd_age)
 #'
 #' @export
-#' @aliases model_plot
 #' @importFrom rlang .data
 model_metrics_plot <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, diagnostics = FALSE, method = "lm", labels = TRUE, clean = TRUE, ...) {
 
-  interactions <- .model_interactions(rlang::enexpr(interactions))
+  interactions <- .interactions_to_text(rlang::enquo(interactions))
 
   model_data <- model_metrics_tab(data, {{ col }}, {{ categorical }}, {{ metric }}, interactions = !!interactions, method = method, labels = labels, clean = clean, ...)
 
@@ -198,15 +365,6 @@ model_metrics_plot <- function(data, col, categorical = NULL, metric = NULL, int
   result <- .attr_transfer(result, model_data, "missings")
   .to_vlkr_list(result)
 }
-
-
-#' @export
-model_plot <- model_metrics_plot
-
-#' @export
-model_tab <- model_metrics_tab
-
-
 
 #' Output a logistic regression table with estimates and macro statistics
 #' for multiple categorical or metric independent variables
@@ -255,16 +413,11 @@ model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, inter
   # Check: if model was not yet calculated, add it and recall model_counts_tab() on the new column
   if (is.null(fit)) {
 
-    interactions <- .model_interactions(rlang::enexpr(interactions))
+    interactions <- .interactions_to_text(rlang::enquo(interactions))
 
     scores <- add_model(data, {{ col }}, {{ categorical }}, {{ metric }}, !!interactions, method = method, labels = labels, clean = clean, ...)
 
     newcol <- setdiff(colnames(scores), colnames(data))
-
-    if (length(newcol) != 1 || is.null(attr(scores[[newcol]], "glm.fit"))) {
-      stop("Logistic regression requires a binary categorical dependent variable.",
-           call. = FALSE)
-    }
 
     result <- model_counts_tab(scores, tidyselect::all_of(newcol), adjust = adjust, labels = labels, clean = clean, ...)
     return(result)
@@ -283,18 +436,7 @@ model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, inter
   glm_effects <- glm_effects %>%
     adjust_p("p", method = adjust)
 
-  if (nrow(glm_effects) > 1) {
-
-    glm_vif <- suppressMessages(car::vif(fit)) |>
-      tibble::as_tibble(rownames = "Item") |>
-      dplyr::select(-tidyselect::any_of("Df"))
-
-    if ("value" %in% colnames(glm_vif)) {
-      colnames(glm_vif)[colnames(glm_vif) == "value"] <- "VIF"
-    }
-
-    glm_effects <- dplyr::left_join(glm_effects, glm_vif, by = "Item")
-  }
+  glm_effects <- .model_vif(fit, glm_effects)
 
   # Regression model statistics
   glm_model <- broom::glance(fit) |>
@@ -386,7 +528,7 @@ model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, inter
 #' @importFrom rlang .data
 model_counts_plot <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, diagnostics = FALSE, method = "binomial", labels = TRUE, clean = TRUE, ...) {
 
-  interactions <- .model_interactions(rlang::enexpr(interactions))
+  interactions <- .interactions_to_text(rlang::enquo(interactions))
 
   model_data <- model_counts_tab(data, {{ col }}, {{ categorical }}, {{ metric }}, interactions = !!interactions, method = method, labels = labels, clean = clean, ...)
 
@@ -404,10 +546,25 @@ model_counts_plot <- function(data, col, categorical = NULL, metric = NULL, inte
   coef_levels <- unique(coef_data$item)
   coef_data$item <- factor(coef_data$item, levels = coef_levels)
 
-  pl_coef <- .plot_cor(coef_data, ci = TRUE) +
-    ggplot2::geom_hline(yintercept = 1, linewidth = 0.5, color = VLKR_COLOR_SMOOTH) +
+  # Determine symmetric limits on the log scale
+  values <- c(coef_data$value, coef_data$low, coef_data$high)
+  values <- values[is.finite(values) & values > 0]
+
+  span <- max(abs(log(values)), 0.01)
+  limits <- exp(c(-span, span))
+
+  pl_coef <- .plot_cor(
+    coef_data,
+    ci = TRUE,
+    label = "Odds ratio (log scale)"
+  ) +
+    ggplot2::geom_hline(
+      yintercept = 1,
+      linewidth = 0.5,
+      color = VLKR_COLOR_SMOOTH
+    ) +
     ggplot2::scale_y_log10() +
-    ggplot2::coord_flip()
+    ggplot2::coord_flip(ylim = limits)
 
   # Assemble list
   result <- c(
@@ -435,16 +592,17 @@ model_counts_plot <- function(data, col, categorical = NULL, metric = NULL, inte
 #' @description
 #' You can either provide variables in dedicated parameters or use a formula.
 #'
-#' The regression output comes from \code{stats::\link[stats:lm]{lm}}.
-#' The effect sizes are calculated by \code{heplots::\link[heplots:etasq]{etasq}}.
-#' The variance inflation is calculated by \code{car::\link[car:vif]{vif}}.
+#' #' Linear regression models are calculated using
+#' \code{stats::\link[stats:lm]{lm}}.
+#' Logistic regression models are calculated using
+#' \code{stats::\link[stats:glm]{glm}} with a binomial family.
 #'
 #' `r lifecycle::badge("experimental")`
 #'
 #' @keywords internal
 #'
 #' @param data A tibble.
-#' @param col The target column holding metric values or a model formula.
+#' @param col The target column holding metric or binary values or a model formula.
 #'            If you provide a formula, skip the parameters for independent variables.
 #' @param categorical A tidy column selection holding categorical variables.
 #' @param metric A tidy column selection holding metric variables.
@@ -458,8 +616,11 @@ model_counts_plot <- function(data, col, categorical = NULL, metric = NULL, inte
 #' @param labels If TRUE (default) extracts labels from the attributes, see \link{codebook}.
 #' @param clean Prepare data by \link{data_clean}.
 #' @param ... Placeholder to allow calling the method with unused parameters from \link{effect_metrics}.
-#' @return The input tibble with one additional column.
-#'         The new column will have an attribute "lm.fit" with the fit model.
+#' @return The input tibble with an additional column containing predicted
+#'         values for the cases included in the model.
+#'         For logistic regression, the predicted values are probabilities.
+#'         The new column contains the fitted model as an attribute:
+#'         "lm.fit" for linear regression or "glm.fit" for logistic regression.
 #' @examples
 #' library(volker)
 #' data <- filter(volker::chatgpt, sd_gender != "diverse")
@@ -469,7 +630,7 @@ model_counts_plot <- function(data, col, categorical = NULL, metric = NULL, inte
 #'
 #' @export
 #' @importFrom rlang .data
-add_model <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL,method = "lm",  newcol = NULL, labels = TRUE, clean = TRUE, ...) {
+add_model <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, method = "lm",  newcol = NULL, labels = TRUE, clean = TRUE, ...) {
 
   col_q <- rlang::enquo(col)
 
@@ -773,28 +934,6 @@ diagnostics_roc <- function(fit) {
       n_pos * (n_pos + 1) / 2) / (n_pos * n_neg)
 }
 
-#' Resolve an interaction specification to a character vector of terms
-#'
-#' @keywords internal
-#'
-#' @param expr An interaction expression, captured via \code{\link[rlang:enexpr]{enexpr}}
-#'             at the public function boundary. Can be a character value
-#'             (e.g. `c("sd_gender * adopter")`), unquoted column names
-#'             (e.g. `c(sd_gender * adopter)`), or NULL.
-#' @return A character vector of interaction terms, or NULL.
-.model_interactions <- function(expr) {
-  if (is.null(expr)) {
-    return(NULL)
-  } else if (is.character(expr)) {
-    return(expr)
-  } else if (rlang::is_call(expr, "c")) {
-    return(vapply(as.list(expr)[-1], rlang::expr_text, character(1)))
-  } else {
-    return(rlang::expr_text(expr))
-  }
-}
-
-
 #' Assemble the regression coefficient table for a fitted model
 #'
 #' Returns term, estimate, confidence interval and test statistic on a
@@ -893,6 +1032,41 @@ diagnostics_roc <- function(fit) {
     interactions = interaction_terms
   )
 }
+
+
+#' Add variance inflation factors to the effect size table
+#'
+#' @keywords internal
+#'
+#' @param fit A fitted regression model.
+#' @param effects A tibble containing effect sizes.
+#' @return A tibble including variance inflation factors.
+.model_vif <- function(fit, effects) {
+
+  # VIF requires at least two model terms
+  if (length(attr(stats::terms(fit), "term.labels")) < 2) {
+    return(effects)
+  }
+
+  # Calculate VIF
+  if (inherits(fit, "glm")) {
+    vif <- suppressMessages(car::vif(fit))
+  } else {
+    vif <- suppressMessages(car::vif(fit, type = "terms"))
+  }
+
+  # Prepare output
+  vif <- vif |>
+    tibble::as_tibble(rownames = "Item") |>
+    dplyr::select(-tidyselect::any_of("Df"))
+
+  if ("value" %in% colnames(vif)) {
+    colnames(vif)[colnames(vif) == "value"] <- "VIF"
+  }
+
+  dplyr::left_join(effects, vif, by = "Item")
+}
+
 
 .clean_terms <- function(x) {
   x <- unlist(x, use.names = FALSE)

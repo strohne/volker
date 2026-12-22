@@ -40,3 +40,4 @@ private
 ^pkgdown$
 ^doc$
 ^Meta$
+^\.posit/assistant$

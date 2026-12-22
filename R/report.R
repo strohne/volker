@@ -536,22 +536,26 @@ report_counts <- function(data, cols, cross = NULL, metric = FALSE, ids = NULL, 
 #' @param title Add a plot title (default = TRUE).
 #' @return A list containing a table and a plot volker report chunk.
 .report_mdl <- function(data, cols, categorical = NULL, metric = NULL, interactions = NULL, method = "lm", title = TRUE, ...) {
+
   chunks <- list()
 
-  scores <- add_model(data, !!enquo(cols), !!enquo(categorical), !!enquo(metric), !!enquo(interactions), newcol = ".prd", method = method, ...)
+  scores <- add_model(
+    data,
+    !!enquo(cols),
+    !!enquo(categorical),
+    !!enquo(metric),
+    !!enquo(interactions),
+    newcol = ".prd",
+    method = method,
+    ...
+  )
+
   newcol <- setdiff(colnames(scores), colnames(data))
 
-  # Dispatch on the outcome type: logistic regression for categorical targets,
-  # linear regression for metric targets.
-  if (!is.null(attr(scores[[newcol]], "glm.fit"))) {
-    plt <- model_counts_plot(scores, tidyselect::all_of(newcol),  ...)
-    tab <- model_counts_tab(scores, tidyselect::all_of(newcol), ...)
-  } else {
-    plt <- model_plot(scores, tidyselect::all_of(newcol),  ...)
-    tab <- model_tab(scores, tidyselect::all_of(newcol), ...)
-  }
-
+  plt <- model_plot(scores, tidyselect::all_of(newcol), ...)
   chunks <- .add_to_vlkr_rprt(plt, chunks, "Model: Plot")
+
+  tab <- model_tab(scores, tidyselect::all_of(newcol), ...)
   chunks <- .add_to_vlkr_rprt(tab, chunks, "Model: Table")
 
   chunks

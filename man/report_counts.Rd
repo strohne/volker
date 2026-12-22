@@ -13,8 +13,10 @@ report_counts(
   agree = FALSE,
   index = FALSE,
   clusters = FALSE,
+  model = FALSE,
   effect = FALSE,
   numbers = NULL,
+  interactions = NULL,
   title = TRUE,
   close = TRUE,
   clean = TRUE,
@@ -53,10 +55,26 @@ Set to \code{FALSE} to suppress cluster analysis.
 Set to \code{TRUE} to output a scree plot and automatically choose the number of clusters based on the elbow criterion.
 See \link{add_clusters}.}
 
+\item{model}{Set to \code{TRUE} for multivariable models if you don't provide your model as a formula.
+The dependent variable must be provided in the first parameter (cols).
+Independent categorical variables are provided in the second parameter (cross),
+which supports tidy column selections or vectors of multiple columns.
+Independent metric variables are provided in the metric parameter
+as tidy column selections or vectors of multiple columns.
+Interaction terms are provided in the interactions parameter and passed to the model functions.
+A binary categorical dependent variable yields a logistic regression
+(\code{stats::\link[stats:glm]{glm}} with a binomial family),
+a metric dependent variable yields a linear regression.
+Instead of providing the model variables as cols, cross, metric and interactions parameters,
+you can pass a model formula compatible with \code{stats::\link[stats:glm]{glm}} to the cols parameter.
+See \link{model_counts_tab}, \link{model_counts_plot} and \link{add_model} for further options.}
+
 \item{effect}{Whether to report statistical tests and effect sizes. See \link{effect_counts} for further parameters.}
 
 \item{numbers}{The numbers to print on the bars: "n" (frequency), "p" (percentage) or both.
 Set to NULL to remove numbers.}
+
+\item{interactions}{When model is set to \code{TRUE}, a vector of interaction effects to calculate. Will be passed to \code{add_model()}.}
 
 \item{title}{A character providing the heading or TRUE (default) to output a heading.
 Classes for tabset pills will be added.}

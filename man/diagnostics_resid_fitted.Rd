@@ -7,10 +7,10 @@
 diagnostics_resid_fitted(fit)
 }
 \arguments{
-\item{fit}{The lm fit object}
+\item{fit}{The fit object (lm or glm).}
 }
 \value{
-A ggplot object
+A ggplot object.
 }
 \description{
 Residuals vs Fitted plot

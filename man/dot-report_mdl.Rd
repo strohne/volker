@@ -10,8 +10,9 @@
   categorical = NULL,
   metric = NULL,
   interactions = NULL,
-  ...,
-  title = TRUE
+  method = "lm",
+  title = TRUE,
+  ...
 )
 }
 \arguments{
@@ -24,6 +25,8 @@
 \item{metric}{A tidy column selection holding independent metric variables.}
 
 \item{interactions}{A vector of interaction effects to calculate, passed to \code{add_model()}.}
+
+\item{method}{The regression method to use. Either "lm" (default), "binomial".}
 
 \item{title}{Add a plot title (default = TRUE).}
 }
