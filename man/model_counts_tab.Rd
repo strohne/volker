@@ -13,6 +13,7 @@ model_counts_tab(
   interactions = NULL,
   adjust = "fdr",
   method = "binomial",
+  digits = 2,
   labels = TRUE,
   clean = TRUE,
   ...
@@ -35,6 +36,8 @@ Example: \code{c(sd_age * adopter)}.}
 Thus, p values need to be adjusted according to the number of tests.
 Set a method supported by \code{stats::\link[stats:p.adjust]{p.adjust}},
 e.g. "fdr" (the default) or "bonferroni". Disable adjustment with FALSE.}
+
+\item{digits}{The number of decimal places to display in the output.}
 
 \item{labels}{If TRUE (default) extracts labels from the attributes, see \link{codebook}.}
 

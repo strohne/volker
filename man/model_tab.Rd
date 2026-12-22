@@ -14,6 +14,7 @@ model_tab(
   labels = TRUE,
   clean = TRUE,
   method = "lm",
+  digits = 2,
   ...
 )
 }
@@ -42,9 +43,9 @@ see \link{codebook}.}
 \item{method}{The regression method. Either "lm" (default) or "binomial".
 If a fitted model is available, its method is used instead.}
 
-\item{...}{Other parameters passed to the respective model function.}
+\item{digits}{The number of decimal places to display in the output.}
 
-\item{diagnostics}{If TRUE, include diagnostic plots.}
+\item{...}{Other parameters passed to the respective model function.}
 }
 \value{
 A volker list object containing regression tables or plots.

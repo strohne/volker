@@ -41,6 +41,26 @@ test_that("Logistic regression agrees with binomial glm", {
   expect_true(all(scores$prd_sd_gender >= 0 & scores$prd_sd_gender <= 1))
 })
 
+test_that("Logistic regression supports interactions", {
+
+  scores <- add_model(
+    data,
+    sd_gender ~ sd_age * use_work,
+    method = "binomial"
+  )
+
+  fit <- attr(scores$prd_sd_gender, "glm.fit")
+
+  reference <- stats::glm(
+    sd_gender ~ sd_age * use_work,
+    data = data,
+    family = stats::binomial()
+  )
+
+  expect_equal(coef(fit), coef(reference))
+
+})
+
 test_that("Linear regression supports categorical predictors", {
   scores <- add_model(data, use_work, categorical = sd_gender)
   fit <- attr(scores$prd_use_work, "lm.fit")
@@ -56,6 +76,25 @@ test_that("Logistic regression supports categorical predictors", {
                           family = stats::binomial())
 
   expect_equal(stats::coef(fit), stats::coef(reference))
+})
+
+test_that("Linear regression supports interactions", {
+
+  scores <- add_model(
+    data,
+    sd_gender ~ sd_age * use_work,
+    method = "lm"
+  )
+
+  fit <- attr(scores$prd_sd_gender, "lm.fit")
+
+  reference <- stats::lm(
+    sd_gender ~ sd_age * use_work,
+    data = data
+  )
+
+  expect_equal(coef(fit), coef(reference))
+
 })
 
 # --- Formula mode and interactions -----------------------------------------
@@ -361,4 +400,29 @@ test_that("Linear regression is the default model method", {
     coef(attr(default$prd_use_work, "lm.fit")),
     coef(attr(explicit$prd_use_work, "lm.fit"))
   )
+})
+
+test_that("Model tables retain numeric precision", {
+
+  result2 <- model_tab(
+    data, use_work,
+    metric = sd_age,
+    digits = 2
+  )
+
+  result4 <- model_tab(
+    data, use_work,
+    metric = sd_age,
+    digits = 4
+  )
+
+  expect_true(is.numeric(result2$model$value))
+
+  expect_equal(
+    result2$model$value,
+    result4$model$value
+  )
+
+  expect_equal(attr(result2$model, "digits"), 2)
+  expect_equal(attr(result4$model, "digits"), 4)
 })

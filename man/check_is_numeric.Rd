@@ -4,7 +4,7 @@
 \alias{check_is_numeric}
 \title{Check whether a column selection is numeric}
 \usage{
-check_is_numeric(data, cols, msg = NULL)
+check_is_numeric(data, cols, msg = NULL, stopit = TRUE)
 }
 \arguments{
 \item{data}{A data frame.}
@@ -12,6 +12,8 @@ check_is_numeric(data, cols, msg = NULL)
 \item{cols}{A tidyselection of columns.}
 
 \item{msg}{A custom error message if the check fails.}
+
+\item{stopit}{Whether to stop execution if the check fails.}
 }
 \value{
 boolean Whether the columns are numeric.

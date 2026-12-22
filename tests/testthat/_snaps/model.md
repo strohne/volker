@@ -26,15 +26,14 @@
       
       
       
-      |Statistic                     |  value|
-      |:-----------------------------|------:|
-      |Adjusted R squared            |   0.02|
-      |Degrees of freedom            |      2|
-      |Residuals' degrees of freedom |     97|
-      |AIC                           | 352.88|
-      |F                             |      2|
-      |p                             |   0.14|
-      |stars                         |       |
+      |Statistic                     |  value| stars|
+      |:-----------------------------|------:|-----:|
+      |Adjusted R squared            |   0.02|      |
+      |Degrees of freedom            |      2|      |
+      |Residuals' degrees of freedom |     97|      |
+      |AIC                           | 352.88|      |
+      |F                             |      2|      |
+      |p                             |   0.14|      |
 
 # Logistic regression table
 
@@ -63,18 +62,17 @@
       
       
       
-      |Statistic                     |  value|
-      |:-----------------------------|------:|
-      |McFadden's R squared          |   0.01|
-      |Nagelkerke's R squared        |   0.01|
-      |Degrees of freedom            |      2|
-      |Residuals' degrees of freedom |     97|
-      |AIC                           | 139.71|
-      |BIC                           | 147.53|
-      |Deviance                      | 133.71|
-      |Null deviance                 |  134.6|
-      |Chi Squared                   |   0.89|
-      |p                             |   0.64|
-      |stars                         |       |
-      |AUC                           |   0.55|
+      |Statistic                     |  value| stars|
+      |:-----------------------------|------:|-----:|
+      |McFadden's R squared          |   0.01|      |
+      |Nagelkerke's R squared        |   0.01|      |
+      |Degrees of freedom            |      2|      |
+      |Residuals' degrees of freedom |     97|      |
+      |AIC                           | 139.71|      |
+      |BIC                           | 147.53|      |
+      |Deviance                      | 133.71|      |
+      |Null deviance                 |  134.6|      |
+      |Chi Squared                   |   0.89|      |
+      |p                             |   0.64|      |
+      |AUC                           |   0.55|      |
 

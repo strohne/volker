@@ -43,8 +43,6 @@ see \link{codebook}.}
 If a fitted model is available, its method is used instead.}
 
 \item{...}{Other parameters passed to the respective model function.}
-
-\item{adjust}{The method used to adjust p values, see \link{adjust_p}.}
 }
 \value{
 A volker list object containing regression tables or plots.

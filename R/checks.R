@@ -117,19 +117,24 @@ check_nonequal_columns <- function(data, cols, cross, msg = NULL) {
 #' @param data A data frame.
 #' @param cols A tidyselection of columns.
 #' @param msg A custom error message if the check fails.
+#' @param stopit Whether to stop execution if the check fails.
 #' @return boolean Whether the columns are numeric.
-check_is_numeric <- function(data, cols, msg = NULL) {
+check_is_numeric <- function(data, cols, msg = NULL, stopit = TRUE) {
 
   cols <- tidyselect::eval_select(expr = rlang::enquo(cols), data = data)
   vals <- dplyr::select(data, tidyselect::all_of(cols))
+
   all_numeric <- all(sapply(vals, is.numeric))
 
-  if (!all_numeric) {
-    msg <- dplyr::coalesce(msg, paste0("The column selection contains non-numeric values. Did you forget to convert them?"))
+  if (!all_numeric && stopit) {
+    msg <- dplyr::coalesce(
+      msg,
+      "The column selection contains non-numeric values. Did you forget to convert them?"
+    )
     stop(msg, call. = FALSE)
   }
 
-  TRUE
+  all_numeric
 }
 
 #' Check whether a column selection is binary
@@ -139,8 +144,9 @@ check_is_numeric <- function(data, cols, msg = NULL) {
 #' @param data A data frame.
 #' @param cols A tidyselection of columns.
 #' @param msg A custom error message if the check fails.
+#' @param stopit Whether to stop execution if the check fails.
 #' @return Boolean. Whether all selected columns are binary.
-check_is_binary <- function(data, cols, msg = NULL) {
+check_is_binary <- function(data, cols, msg = NULL, stopit = TRUE) {
 
   cols <- tidyselect::eval_select(expr = rlang::enquo(cols), data = data)
   vals <- dplyr::select(data, tidyselect::all_of(cols))
@@ -149,7 +155,7 @@ check_is_binary <- function(data, cols, msg = NULL) {
     dplyr::n_distinct(column, na.rm = TRUE) == 2
   }))
 
-  if (!all_binary) {
+  if (!all_binary && stopit) {
     msg <- dplyr::coalesce(
       msg,
       "The column selection must contain exactly two categories per column."
@@ -157,7 +163,7 @@ check_is_binary <- function(data, cols, msg = NULL) {
     stop(msg, call. = FALSE)
   }
 
-  TRUE
+  all_binary
 }
 
 #' Check whether a column selection is categorical

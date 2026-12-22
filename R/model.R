@@ -24,12 +24,12 @@
 #' @param interactions A vector of interaction effects to calculate.
 #'                     Example: `c(sd_gender * sd_age)`.
 #' @param adjust The method used to adjust p values, see \link{adjust_p}.
-#' @param diagnostics If TRUE, include diagnostic plots.
 #' @param labels If TRUE (default) extracts labels from the attributes,
 #'               see \link{codebook}.
 #' @param clean Prepare data by \link{data_clean}.
 #' @param method The regression method. Either "lm" (default) or "binomial".
 #'               If a fitted model is available, its method is used instead.
+#' @param digits The number of decimal places to display in the output.
 #' @param ... Other parameters passed to the respective model function.
 #'
 #' @return A volker list object containing regression tables or plots.
@@ -51,10 +51,7 @@
 #' model_plot(scores, prd_sd_gender)
 #'
 #' @export
-model_tab <- function(data, col, categorical = NULL,
-                      metric = NULL, interactions = NULL,
-                      adjust = "fdr", labels = TRUE,
-                      clean = TRUE, method = "lm", ...) {
+model_tab <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, adjust = "fdr", labels = TRUE, clean = TRUE, method = "lm", digits = 2, ...) {
 
   # Get stored model
   fit <- .model_fit(data, {{ col }})
@@ -84,6 +81,7 @@ model_tab <- function(data, col, categorical = NULL,
     method = method,
     labels = labels,
     clean = clean,
+    digits = digits,
     ...
   )
 }
@@ -114,7 +112,6 @@ model_tab <- function(data, col, categorical = NULL,
 #'               metric variables.
 #' @param interactions A vector of interaction effects to calculate.
 #'                     Example: `c(sd_gender * sd_age)`.
-#' @param adjust The method used to adjust p values, see \link{adjust_p}.
 #' @param diagnostics If TRUE, include diagnostic plots.
 #' @param labels If TRUE (default) extracts labels from the attributes,
 #'               see \link{codebook}.
@@ -179,6 +176,7 @@ model_plot <- function(data, col, categorical = NULL,
   )
 }
 
+
 #' Output a regression table with estimates and macro statistics
 #' for multiple categorical or metric independent variables
 #'
@@ -207,6 +205,7 @@ model_plot <- function(data, col, categorical = NULL,
 #'               Set a method supported by  \code{stats::\link[stats:p.adjust]{p.adjust}},
 #'               e.g. "fdr" (the default) or "bonferroni". Disable adjustment with FALSE.
 #' @param method The regression method to use. Either "lm" (default), "binomial".
+#' @param digits The number of decimal places to display in the output.
 #' @param labels If TRUE (default) extracts labels from the attributes, see \link{codebook}.
 #' @param clean Prepare data by \link{data_clean}.
 #' @param ... Placeholder to allow calling the method with unused parameters from \link{effect_metrics}.
@@ -221,7 +220,7 @@ model_plot <- function(data, col, categorical = NULL,
 #'
 #' @export
 #' @importFrom rlang .data
-model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, adjust = "fdr", method = "lm", labels = TRUE, clean = TRUE, ...) {
+model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, adjust = "fdr", method = "lm", digits = 2, labels = TRUE, clean = TRUE, ...) {
 
   fit <- .model_fit(data, {{ col }})
 
@@ -233,7 +232,7 @@ model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, inte
     scores <- add_model(data, {{ col }}, {{ categorical }}, {{ metric }}, !!interactions, method = method, labels = labels, clean = clean, ...)
 
     newcol <- setdiff(colnames(scores), colnames(data))
-    result <- model_metrics_tab(scores, tidyselect::all_of(newcol), adjust = adjust, labels = labels, clean = clean, ...)
+    result <- model_metrics_tab(scores, tidyselect::all_of(newcol), adjust = adjust, labels = labels, clean = clean, digits = digits)
     return(result)
   }
 
@@ -249,6 +248,8 @@ model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, inte
 
   colnames(lm_effects) <- c("Item", "Partial Eta Squared", "Sum of Squares", "Df", "F","p")
 
+  attr(lm_effects$Df, "round") <- 0
+
   # Adjust and round
   lm_effects <- lm_effects %>%
     adjust_p("p", method = adjust)
@@ -257,30 +258,41 @@ model_metrics_tab <- function(data, col, categorical = NULL, metric = NULL, inte
 
   # Regression model statistics
   lm_model <- broom::glance(fit) |>
-    dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), function(x) as.character(round(x,2)))) |>
-    dplyr::mutate(stars = get_stars(.data$p.value)) |>
+    dplyr::select(tidyselect::where(is.numeric)) |>
     tidyr::pivot_longer(
       tidyselect::everything(),
-      names_to="Statistic",
-      values_to="value"
+      names_to = "Statistic",
+      values_to = "value"
+    ) |>
+    dplyr::mutate(
+      stars = ifelse(
+        .data$Statistic == "p.value",
+        get_stars(.data$value),
+        ""
+      ),
+      .digits = dplyr::case_when(
+        .data$Statistic %in% c("df", "df.residual") ~ 0,
+        TRUE ~ digits
+      )
     ) |>
     labs_replace("Statistic", tibble::tibble(
-      value_name=c(
+      value_name = c(
         "adj.r.squared", "df", "df.residual",
-        "AIC", "vif", "statistic", "p.value", "stars"
+        "AIC", "vif", "statistic", "p.value"
       ),
-      value_label=c(
-        "Adjusted R squared", "Degrees of freedom", "Residuals' degrees of freedom",
-        "AIC", "VIF", "F", "p", "stars"
+      value_label = c(
+        "Adjusted R squared", "Degrees of freedom",
+        "Residuals' degrees of freedom",
+        "AIC", "VIF", "F", "p"
       )
     ), na.missing = TRUE) |>
     stats::na.omit() |>
     dplyr::arrange(.data$Statistic)
 
   result <- c(
-    coefficients = list(.to_vlkr_tab(lm_params, digits=2)),
-    effects = list(.to_vlkr_tab(lm_effects, digits=2)),
-    model = list(.to_vlkr_tab(lm_model, digits=2))
+    coefficients = list(.to_vlkr_tab(lm_params, digits=digits)),
+    effects = list(.to_vlkr_tab(lm_effects, digits=digits)),
+    model = list(.to_vlkr_tab(lm_model, digits=digits))
   )
 
   result <- .attr_transfer(result, data, "missings")
@@ -392,6 +404,7 @@ model_metrics_plot <- function(data, col, categorical = NULL, metric = NULL, int
 #'               Thus, p values need to be adjusted according to the number of tests.
 #'               Set a method supported by \code{stats::\link[stats:p.adjust]{p.adjust}},
 #'               e.g. "fdr" (the default) or "bonferroni". Disable adjustment with FALSE.
+#' @param digits The number of decimal places to display in the output.
 #' @param labels If TRUE (default) extracts labels from the attributes, see \link{codebook}.
 #' @param clean Prepare data by \link{data_clean}.
 #' @param ... Placeholder to allow calling the method with unused parameters.
@@ -406,7 +419,7 @@ model_metrics_plot <- function(data, col, categorical = NULL, metric = NULL, int
 #'
 #' @export
 #' @importFrom rlang .data
-model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, adjust = "fdr", method = "binomial", labels = TRUE, clean = TRUE, ...) {
+model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, interactions = NULL, adjust = "fdr", method = "binomial", digits = 2, labels = TRUE, clean = TRUE, ...) {
 
   fit <- .model_fit(data, {{ col }})
 
@@ -419,7 +432,7 @@ model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, inter
 
     newcol <- setdiff(colnames(scores), colnames(data))
 
-    result <- model_counts_tab(scores, tidyselect::all_of(newcol), adjust = adjust, labels = labels, clean = clean, ...)
+    result <- model_counts_tab(scores, tidyselect::all_of(newcol), adjust = adjust, labels = labels, clean = clean, digits = digits)
     return(result)
   }
 
@@ -431,6 +444,7 @@ model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, inter
     tibble::as_tibble(rownames = "Item")
 
   colnames(glm_effects) <- c("Item", "Chi Squared", "Df", "p")
+  attr(glm_effects$Df, "round") <- 0
 
   # Adjust and round
   glm_effects <- glm_effects %>%
@@ -449,41 +463,56 @@ model_counts_tab <- function(data, col, categorical = NULL, metric = NULL, inter
       nagelkerke.r.squared = (
         1 - exp((.data$deviance - .data$null.deviance) / .data$nobs)
       ) / (
-        1 - exp((2 * .data$logLik + .data$deviance - .data$null.deviance) / .data$nobs)
+        1 - exp((2 * .data$logLik + .data$deviance -
+                   .data$null.deviance) / .data$nobs)
       ),
       statistic = .data$null.deviance - .data$deviance,
       df = .data$df.null - .data$df.residual,
-      p.value = stats::pchisq(.data$statistic, .data$df, lower.tail = FALSE),
-      stars = get_stars(.data$p.value),
+      p.value = stats::pchisq(
+        .data$statistic,
+        .data$df,
+        lower.tail = FALSE
+      ),
       auc = .model_auc(fit)
     ) |>
-    dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), function(x) as.character(round(x,2)))) |>
+    dplyr::select(tidyselect::where(is.numeric)) |>
     tidyr::pivot_longer(
       tidyselect::everything(),
       names_to = "Statistic",
       values_to = "value"
+    ) |>
+    dplyr::mutate(
+      stars = ifelse(
+        .data$Statistic == "p.value",
+        get_stars(.data$value),
+        ""
+      ),
+      .digits = dplyr::case_when(
+        .data$Statistic %in% c("df", "df.residual") ~ 0,
+        TRUE ~ digits
+      )
     ) |>
     labs_replace("Statistic", tibble::tibble(
       value_name = c(
         "mcfadden.r.squared", "nagelkerke.r.squared",
         "df", "df.residual",
         "AIC", "BIC", "deviance", "null.deviance",
-         "statistic", "p.value", "stars", "auc"
+        "statistic", "p.value", "auc"
       ),
       value_label = c(
         "McFadden's R squared", "Nagelkerke's R squared",
         "Degrees of freedom", "Residuals' degrees of freedom",
         "AIC", "BIC", "Deviance", "Null deviance",
-        "Chi Squared", "p", "stars", "AUC"
+        "Chi Squared", "p", "AUC"
       )
     ), na.missing = TRUE) |>
     stats::na.omit() |>
     dplyr::arrange(.data$Statistic)
 
   result <- c(
-    coefficients = list(.to_vlkr_tab(glm_params, digits=2)),
-    effects = list(.to_vlkr_tab(glm_effects, digits=2)),
-    model = list(.to_vlkr_tab(glm_model, digits=2))
+    coefficients = list(.to_vlkr_tab(glm_params, digits=digits)),
+    effects = list(.to_vlkr_tab(glm_effects, digits=digits)),
+    model = list(.to_vlkr_tab(glm_model, digits=digits))
   )
 
   result <- .attr_transfer(result, data, "missings")
@@ -659,6 +688,17 @@ add_model <- function(data, col, categorical = NULL, metric = NULL, interactions
   # 1. Checks, clean, remove missings
   # Determine regression method
   check_is_param(method, c("lm", "binomial"))
+
+  if (method == "lm" &&
+      !check_is_numeric(data, !!rlang::sym(lhs), stopit = FALSE) &&
+      check_is_binary(data, !!rlang::sym(lhs), stopit = FALSE)) {
+
+    warning(
+      "The dependent variable is binary and categorical. ",
+      "Did you mean to use method = 'binomial'?",
+      call. = FALSE
+    )
+  }
 
   lhs_categorical <- method == "binomial"
 

@@ -13,6 +13,7 @@ model_metrics_tab(
   interactions = NULL,
   adjust = "fdr",
   method = "lm",
+  digits = 2,
   labels = TRUE,
   clean = TRUE,
   ...
@@ -37,6 +38,8 @@ Set a method supported by  \code{stats::\link[stats:p.adjust]{p.adjust}},
 e.g. "fdr" (the default) or "bonferroni". Disable adjustment with FALSE.}
 
 \item{method}{The regression method to use. Either "lm" (default), "binomial".}
+
+\item{digits}{The number of decimal places to display in the output.}
 
 \item{labels}{If TRUE (default) extracts labels from the attributes, see \link{codebook}.}
 

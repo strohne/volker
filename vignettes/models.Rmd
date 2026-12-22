@@ -197,6 +197,21 @@ report_counts(
 )
 ```
 
+## Interactions
+```{r echo=TRUE}
+
+report_counts(
+  data_logistic,
+  use_work_group,
+  cross = sd_gender,
+  metric = c(sd_age, use_private),
+  interactions = c(sd_gender * sd_age),
+  model = TRUE,
+  diagnostics = TRUE
+)
+
+```
+
 
 ## The formula interface
 
