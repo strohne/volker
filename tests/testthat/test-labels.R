@@ -15,8 +15,7 @@ data <- volker::data_clean(data)
 # Get labels
 test_that("Labels are retrieved", {
   volker::codebook(data) |>
-    print(n=Inf) |>
-    expect_snapshot(cran = TRUE)
+    expect_snapshot_value(style = "json2", cran = TRUE)
 })
 
 # What happens when labels are empty?
@@ -25,7 +24,7 @@ test_that("Missing labels make no trouble", {
     dplyr::select(starts_with("cg_adoption")) %>%
     volker::labs_clear() %>%
     volker::codebook() %>%
-    expect_snapshot(cran = TRUE)
+    expect_snapshot_value(style = "json2", cran = TRUE)
 })
 
 # Detect the scale
@@ -47,8 +46,7 @@ test_that("Store and clear the codebook", {
     volker::labs_store() %>%
     volker::labs_clear() %>%
     codebook() %>%
-    print(n=Inf) |>
-    expect_snapshot(cran = TRUE)
+    expect_snapshot_value(style = "json2", cran = TRUE)
 })
 
 # Test store and restore labels
@@ -58,8 +56,7 @@ test_that("Store, clear and restore the codebook", {
     volker::labs_clear() %>%
     volker::labs_restore() %>%
     codebook() %>%
-    print(n=Inf) |>
-    expect_snapshot(cran = TRUE)
+    expect_equal(volker::codebook(data))
 })
 
 # Replace item values
@@ -95,7 +92,7 @@ test_that("Item values are kept even if they are not in the codebook", {
     dplyr::mutate(to = from) |>
     volker:::labs_replace(to, codes) |>
     dplyr::arrange(to) |>
-    expect_snapshot(cran = TRUE)
+    expect_snapshot_value(style = "json2", cran = TRUE)
 })
 
 
@@ -117,8 +114,8 @@ test_that("The column title is kept when values are replaced", {
 
   df <- volker:::labs_replace(df, values, codes, col_from="value_name", col_to="value_label")
 
-  tab_counts(df, values)  |>
-    expect_snapshot(cran = TRUE)
+  tab_counts(df, values) |>
+    expect_snapshot_value(style = "json2", cran = TRUE)
 
 })
 
@@ -159,7 +156,7 @@ test_that("Numeric values are relabeled", {
       )
     ) %>%
     tab_counts(starts_with("cg_adoption_advantage")) |>
-    expect_snapshot(cran = TRUE)
+    expect_snapshot_value(style = "json2", cran = TRUE)
 
 })
 
@@ -201,17 +198,21 @@ test_that("Numeric values are relabeled by a named vector", {
 # Duplicate labels omit a warning
 test_that("Duplicate labels omit a warning", {
 
-  data %>%
-    labs_apply(
-      cols=sd_gender,
-      values = list(
-        "female" = "Person",
-        "male" = "Person",
-        "diverse" = "Divers"
-      )
-    )  |>
-    tab_counts(sd_gender) |>
-    expect_snapshot(cran = TRUE)
+  expect_warning(
+    res <- data %>%
+      labs_apply(
+        cols=sd_gender,
+        values = list(
+          "female" = "Person",
+          "male" = "Person",
+          "diverse" = "Divers"
+        )
+      ) |>
+      tab_counts(sd_gender),
+    "You have duplicate labels in your columns"
+  )
+
+  expect_snapshot_value(res, style = "json2", cran = TRUE)
 
 })
 
@@ -226,9 +227,9 @@ test_that("Factor values are relabeled", {
         "male" = "Männlich",
         "diverse" = "Divers"
       )
-    )  |>
+    ) |>
     tab_counts(sd_gender) |>
-    expect_snapshot(cran = TRUE)
+    expect_snapshot_value(style = "json2", cran = TRUE)
 
 })
 
@@ -253,7 +254,7 @@ test_that("Elliptical numeric values are relabeled", {
       )
     ) |>
     codebook(use_private) |>
-    expect_snapshot(cran = TRUE)
+    expect_snapshot_value(style = "json2", cran = TRUE)
 
 })
 

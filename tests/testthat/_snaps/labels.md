@@ -1,275 +1,167 @@
 # Labels are retrieved
 
-    Code
-      print(volker::codebook(data), n = Inf)
-    Output
-      # A tibble: 97 x 6
-         item_name             item_group item_class item_label value_name value_label
-         <chr>                 <chr>      <chr>      <chr>      <chr>      <chr>      
-       1 case                  case       numeric    case       <NA>       <NA>       
-       2 sd_age                sd         numeric    Age        <NA>       <NA>       
-       3 cg_activities         cg         character  Activitie~ <NA>       <NA>       
-       4 cg_act_write          cg         character  cg_act_wr~ <NA>       <NA>       
-       5 cg_act_test           cg         character  cg_act_te~ <NA>       <NA>       
-       6 cg_act_search         cg         character  cg_act_se~ <NA>       <NA>       
-       7 adopter               adopter    factor     Innovator~ I try new~ I try new ~
-       8 adopter               adopter    factor     Innovator~ I try new~ I try new ~
-       9 adopter               adopter    factor     Innovator~ I wait un~ I wait unt~
-      10 adopter               adopter    factor     Innovator~ I only us~ I only use~
-      11 adopter               adopter    factor     Innovator~ [no answe~ [no answer]
-      12 sd_gender             sd         factor     Gender     female     female     
-      13 sd_gender             sd         factor     Gender     male       male       
-      14 sd_gender             sd         factor     Gender     diverse    diverse    
-      15 sd_gender             sd         factor     Gender     [no answe~ [no answer]
-      16 use_private           use        numeric    Usage: in~ 1          never      
-      17 use_private           use        numeric    Usage: in~ 2          rarely     
-      18 use_private           use        numeric    Usage: in~ 3          several ti~
-      19 use_private           use        numeric    Usage: in~ 4          several ti~
-      20 use_private           use        numeric    Usage: in~ 5          almost dai~
-      21 use_work              use        numeric    Usage: in~ 1          never      
-      22 use_work              use        numeric    Usage: in~ 2          rarely     
-      23 use_work              use        numeric    Usage: in~ 3          several ti~
-      24 use_work              use        numeric    Usage: in~ 4          several ti~
-      25 use_work              use        numeric    Usage: in~ 5          almost dai~
-      26 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      27 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      28 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      29 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      30 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      31 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      32 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      33 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      34 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      35 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      36 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      37 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      38 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      39 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      40 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      41 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      42 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      43 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      44 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      45 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      46 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      47 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      48 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      49 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      50 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      51 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      52 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      53 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      54 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      55 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      56 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      57 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      58 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      59 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      60 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      61 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      62 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      63 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      64 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      65 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      66 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      67 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      68 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      69 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      70 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      71 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      72 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      73 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      74 cg_adoption_social_01 cg         numeric    Expectati~ 1          strongly d~
-      75 cg_adoption_social_01 cg         numeric    Expectati~ 2          disagree   
-      76 cg_adoption_social_01 cg         numeric    Expectati~ 3          neutral    
-      77 cg_adoption_social_01 cg         numeric    Expectati~ 4          agree      
-      78 cg_adoption_social_01 cg         numeric    Expectati~ 5          strongly a~
-      79 cg_adoption_social_01 cg         numeric    Expectati~ -9         [no answer]
-      80 cg_adoption_social_02 cg         numeric    Expectati~ 1          strongly d~
-      81 cg_adoption_social_02 cg         numeric    Expectati~ 2          disagree   
-      82 cg_adoption_social_02 cg         numeric    Expectati~ 3          neutral    
-      83 cg_adoption_social_02 cg         numeric    Expectati~ 4          agree      
-      84 cg_adoption_social_02 cg         numeric    Expectati~ 5          strongly a~
-      85 cg_adoption_social_02 cg         numeric    Expectati~ -9         [no answer]
-      86 cg_adoption_social_03 cg         numeric    Expectati~ 1          strongly d~
-      87 cg_adoption_social_03 cg         numeric    Expectati~ 2          disagree   
-      88 cg_adoption_social_03 cg         numeric    Expectati~ 3          neutral    
-      89 cg_adoption_social_03 cg         numeric    Expectati~ 4          agree      
-      90 cg_adoption_social_03 cg         numeric    Expectati~ 5          strongly a~
-      91 cg_adoption_social_03 cg         numeric    Expectati~ -9         [no answer]
-      92 cg_adoption_social_04 cg         numeric    Expectati~ 1          strongly d~
-      93 cg_adoption_social_04 cg         numeric    Expectati~ 2          disagree   
-      94 cg_adoption_social_04 cg         numeric    Expectati~ 3          neutral    
-      95 cg_adoption_social_04 cg         numeric    Expectati~ 4          agree      
-      96 cg_adoption_social_04 cg         numeric    Expectati~ 5          strongly a~
-      97 cg_adoption_social_04 cg         numeric    Expectati~ -9         [no answer]
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["item_name", "item_group", "item_class", "item_label", "value_name", "value_label"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["tbl_df", "tbl", "data.frame"]
+        }
+      },
+      "value": [
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["case", "sd_age", "cg_activities", "cg_act_write", "cg_act_test", "cg_act_search", "adopter", "adopter", "adopter", "adopter", "adopter", "sd_gender", "sd_gender", "sd_gender", "sd_gender", "use_private", "use_private", "use_private", "use_private", "use_private", "use_work", "use_work", "use_work", "use_work", "use_work", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["case", "sd", "cg", "cg", "cg", "cg", "adopter", "adopter", "adopter", "adopter", "adopter", "sd", "sd", "sd", "sd", "use", "use", "use", "use", "use", "use", "use", "use", "use", "use", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["numeric", "numeric", "character", "character", "character", "character", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["case", "Age", "Activities with ChatGPT", "cg_act_write", "cg_act_test", "cg_act_search", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Gender", "Gender", "Gender", "Gender", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment."]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "never", "rarely", "several times a month", "several times a week", "almost daily", "never", "rarely", "several times a month", "several times a week", "almost daily", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]"]
+        }
+      ]
+    }
 
 # Missing labels make no trouble
 
-    Code
-      .
-    Output
-      # A tibble: 12 x 6
-         item_name             item_group item_class item_label value_label value_name
-         <chr>                 <chr>      <chr>      <chr>      <lgl>       <lgl>     
-       1 cg_adoption_advantag~ cg         numeric    cg_adopti~ NA          NA        
-       2 cg_adoption_advantag~ cg         numeric    cg_adopti~ NA          NA        
-       3 cg_adoption_advantag~ cg         numeric    cg_adopti~ NA          NA        
-       4 cg_adoption_advantag~ cg         numeric    cg_adopti~ NA          NA        
-       5 cg_adoption_fearofus~ cg         numeric    cg_adopti~ NA          NA        
-       6 cg_adoption_fearofus~ cg         numeric    cg_adopti~ NA          NA        
-       7 cg_adoption_fearofus~ cg         numeric    cg_adopti~ NA          NA        
-       8 cg_adoption_fearofus~ cg         numeric    cg_adopti~ NA          NA        
-       9 cg_adoption_social_01 cg         numeric    cg_adopti~ NA          NA        
-      10 cg_adoption_social_02 cg         numeric    cg_adopti~ NA          NA        
-      11 cg_adoption_social_03 cg         numeric    cg_adopti~ NA          NA        
-      12 cg_adoption_social_04 cg         numeric    cg_adopti~ NA          NA        
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["item_name", "item_group", "item_class", "item_label", "value_label", "value_name"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["tbl_df", "tbl", "data.frame"]
+        }
+      },
+      "value": [
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_04"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_04"]
+        },
+        {
+          "type": "logical",
+          "attributes": {},
+          "value": [null, null, null, null, null, null, null, null, null, null, null, null]
+        },
+        {
+          "type": "logical",
+          "attributes": {},
+          "value": [null, null, null, null, null, null, null, null, null, null, null, null]
+        }
+      ]
+    }
 
 # Store and clear the codebook
 
-    Code
-      data %>% volker::labs_store() %>% volker::labs_clear() %>% codebook() %>% print(
-        n = Inf)
-    Output
-      # A tibble: 29 x 6
-         item_name             item_group item_class item_label value_name value_label
-         <chr>                 <chr>      <chr>      <chr>      <chr>      <chr>      
-       1 case                  case       numeric    case       <NA>       <NA>       
-       2 use_private           use        numeric    use_priva~ <NA>       <NA>       
-       3 use_work              use        numeric    use_work   <NA>       <NA>       
-       4 cg_adoption_advantag~ cg         numeric    cg_adopti~ <NA>       <NA>       
-       5 cg_adoption_advantag~ cg         numeric    cg_adopti~ <NA>       <NA>       
-       6 cg_adoption_advantag~ cg         numeric    cg_adopti~ <NA>       <NA>       
-       7 cg_adoption_advantag~ cg         numeric    cg_adopti~ <NA>       <NA>       
-       8 cg_adoption_fearofus~ cg         numeric    cg_adopti~ <NA>       <NA>       
-       9 cg_adoption_fearofus~ cg         numeric    cg_adopti~ <NA>       <NA>       
-      10 cg_adoption_fearofus~ cg         numeric    cg_adopti~ <NA>       <NA>       
-      11 cg_adoption_fearofus~ cg         numeric    cg_adopti~ <NA>       <NA>       
-      12 cg_adoption_social_01 cg         numeric    cg_adopti~ <NA>       <NA>       
-      13 cg_adoption_social_02 cg         numeric    cg_adopti~ <NA>       <NA>       
-      14 cg_adoption_social_03 cg         numeric    cg_adopti~ <NA>       <NA>       
-      15 cg_adoption_social_04 cg         numeric    cg_adopti~ <NA>       <NA>       
-      16 sd_age                sd         numeric    sd_age     <NA>       <NA>       
-      17 cg_activities         cg         character  cg_activi~ <NA>       <NA>       
-      18 cg_act_write          cg         character  cg_act_wr~ <NA>       <NA>       
-      19 cg_act_test           cg         character  cg_act_te~ <NA>       <NA>       
-      20 cg_act_search         cg         character  cg_act_se~ <NA>       <NA>       
-      21 adopter               adopter    factor     adopter    I try new~ I try new ~
-      22 adopter               adopter    factor     adopter    I try new~ I try new ~
-      23 adopter               adopter    factor     adopter    I wait un~ I wait unt~
-      24 adopter               adopter    factor     adopter    I only us~ I only use~
-      25 adopter               adopter    factor     adopter    [no answe~ [no answer]
-      26 sd_gender             sd         factor     sd_gender  female     female     
-      27 sd_gender             sd         factor     sd_gender  male       male       
-      28 sd_gender             sd         factor     sd_gender  diverse    diverse    
-      29 sd_gender             sd         factor     sd_gender  [no answe~ [no answer]
-
-# Store, clear and restore the codebook
-
-    Code
-      data %>% volker::labs_store() %>% volker::labs_clear() %>% volker::labs_restore() %>%
-        codebook() %>% print(n = Inf)
-    Output
-      # A tibble: 97 x 6
-         item_name             item_group item_class item_label value_name value_label
-         <chr>                 <chr>      <chr>      <chr>      <chr>      <chr>      
-       1 case                  case       numeric    case       <NA>       <NA>       
-       2 sd_age                sd         numeric    Age        <NA>       <NA>       
-       3 cg_activities         cg         character  Activitie~ <NA>       <NA>       
-       4 cg_act_write          cg         character  cg_act_wr~ <NA>       <NA>       
-       5 cg_act_test           cg         character  cg_act_te~ <NA>       <NA>       
-       6 cg_act_search         cg         character  cg_act_se~ <NA>       <NA>       
-       7 adopter               adopter    factor     Innovator~ I try new~ I try new ~
-       8 adopter               adopter    factor     Innovator~ I try new~ I try new ~
-       9 adopter               adopter    factor     Innovator~ I wait un~ I wait unt~
-      10 adopter               adopter    factor     Innovator~ I only us~ I only use~
-      11 adopter               adopter    factor     Innovator~ [no answe~ [no answer]
-      12 sd_gender             sd         factor     Gender     female     female     
-      13 sd_gender             sd         factor     Gender     male       male       
-      14 sd_gender             sd         factor     Gender     diverse    diverse    
-      15 sd_gender             sd         factor     Gender     [no answe~ [no answer]
-      16 use_private           use        numeric    Usage: in~ 1          never      
-      17 use_private           use        numeric    Usage: in~ 2          rarely     
-      18 use_private           use        numeric    Usage: in~ 3          several ti~
-      19 use_private           use        numeric    Usage: in~ 4          several ti~
-      20 use_private           use        numeric    Usage: in~ 5          almost dai~
-      21 use_work              use        numeric    Usage: in~ 1          never      
-      22 use_work              use        numeric    Usage: in~ 2          rarely     
-      23 use_work              use        numeric    Usage: in~ 3          several ti~
-      24 use_work              use        numeric    Usage: in~ 4          several ti~
-      25 use_work              use        numeric    Usage: in~ 5          almost dai~
-      26 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      27 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      28 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      29 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      30 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      31 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      32 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      33 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      34 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      35 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      36 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      37 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      38 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      39 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      40 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      41 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      42 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      43 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      44 cg_adoption_advantag~ cg         numeric    Expectati~ 1          strongly d~
-      45 cg_adoption_advantag~ cg         numeric    Expectati~ 2          disagree   
-      46 cg_adoption_advantag~ cg         numeric    Expectati~ 3          neutral    
-      47 cg_adoption_advantag~ cg         numeric    Expectati~ 4          agree      
-      48 cg_adoption_advantag~ cg         numeric    Expectati~ 5          strongly a~
-      49 cg_adoption_advantag~ cg         numeric    Expectati~ -9         [no answer]
-      50 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      51 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      52 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      53 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      54 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      55 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      56 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      57 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      58 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      59 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      60 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      61 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      62 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      63 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      64 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      65 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      66 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      67 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      68 cg_adoption_fearofus~ cg         numeric    Expectati~ 1          strongly d~
-      69 cg_adoption_fearofus~ cg         numeric    Expectati~ 2          disagree   
-      70 cg_adoption_fearofus~ cg         numeric    Expectati~ 3          neutral    
-      71 cg_adoption_fearofus~ cg         numeric    Expectati~ 4          agree      
-      72 cg_adoption_fearofus~ cg         numeric    Expectati~ 5          strongly a~
-      73 cg_adoption_fearofus~ cg         numeric    Expectati~ -9         [no answer]
-      74 cg_adoption_social_01 cg         numeric    Expectati~ 1          strongly d~
-      75 cg_adoption_social_01 cg         numeric    Expectati~ 2          disagree   
-      76 cg_adoption_social_01 cg         numeric    Expectati~ 3          neutral    
-      77 cg_adoption_social_01 cg         numeric    Expectati~ 4          agree      
-      78 cg_adoption_social_01 cg         numeric    Expectati~ 5          strongly a~
-      79 cg_adoption_social_01 cg         numeric    Expectati~ -9         [no answer]
-      80 cg_adoption_social_02 cg         numeric    Expectati~ 1          strongly d~
-      81 cg_adoption_social_02 cg         numeric    Expectati~ 2          disagree   
-      82 cg_adoption_social_02 cg         numeric    Expectati~ 3          neutral    
-      83 cg_adoption_social_02 cg         numeric    Expectati~ 4          agree      
-      84 cg_adoption_social_02 cg         numeric    Expectati~ 5          strongly a~
-      85 cg_adoption_social_02 cg         numeric    Expectati~ -9         [no answer]
-      86 cg_adoption_social_03 cg         numeric    Expectati~ 1          strongly d~
-      87 cg_adoption_social_03 cg         numeric    Expectati~ 2          disagree   
-      88 cg_adoption_social_03 cg         numeric    Expectati~ 3          neutral    
-      89 cg_adoption_social_03 cg         numeric    Expectati~ 4          agree      
-      90 cg_adoption_social_03 cg         numeric    Expectati~ 5          strongly a~
-      91 cg_adoption_social_03 cg         numeric    Expectati~ -9         [no answer]
-      92 cg_adoption_social_04 cg         numeric    Expectati~ 1          strongly d~
-      93 cg_adoption_social_04 cg         numeric    Expectati~ 2          disagree   
-      94 cg_adoption_social_04 cg         numeric    Expectati~ 3          neutral    
-      95 cg_adoption_social_04 cg         numeric    Expectati~ 4          agree      
-      96 cg_adoption_social_04 cg         numeric    Expectati~ 5          strongly a~
-      97 cg_adoption_social_04 cg         numeric    Expectati~ -9         [no answer]
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["item_name", "item_group", "item_class", "item_label", "value_name", "value_label"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["tbl_df", "tbl", "data.frame"]
+        }
+      },
+      "value": [
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["case", "use_private", "use_work", "cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_04", "sd_age", "cg_activities", "cg_act_write", "cg_act_test", "cg_act_search", "adopter", "adopter", "adopter", "adopter", "adopter", "sd_gender", "sd_gender", "sd_gender", "sd_gender"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["case", "use", "use", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "sd", "cg", "cg", "cg", "cg", "adopter", "adopter", "adopter", "adopter", "adopter", "sd", "sd", "sd", "sd"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "character", "character", "character", "character", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["case", "use_private", "use_work", "cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_04", "sd_age", "cg_activities", "cg_act_write", "cg_act_test", "cg_act_search", "adopter", "adopter", "adopter", "adopter", "adopter", "sd_gender", "sd_gender", "sd_gender", "sd_gender"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]"]
+        }
+      ]
+    }
 
 # Item values are replaced and keep their order
 
@@ -296,35 +188,239 @@
 
 # Item values are kept even if they are not in the codebook
 
-    Code
-      dplyr::arrange(volker:::labs_replace(dplyr::mutate(dplyr::distinct(data, from = use_private),
-      to = from), to, codes), to)
-    Output
-      # A tibble: 5 x 2
-         from to          
-        <dbl> <fct>       
-      1     1 never       
-      2     2 2           
-      3     3 3           
-      4     4 4           
-      5     5 almost daily
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["from", "to"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4, 5]
+        },
+        "codebook": {
+          "type": "list",
+          "attributes": {
+            "names": {
+              "type": "character",
+              "attributes": {},
+              "value": ["item_name", "item_group", "item_class", "item_label", "value_name", "value_label"]
+            },
+            "row.names": {
+              "type": "integer",
+              "attributes": {},
+              "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]
+            },
+            "class": {
+              "type": "character",
+              "attributes": {},
+              "value": ["tbl_df", "tbl", "data.frame"]
+            }
+          },
+          "value": [
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "sd_age", "cg_activities", "cg_act_write", "cg_act_test", "cg_act_search", "adopter", "adopter", "adopter", "adopter", "adopter", "sd_gender", "sd_gender", "sd_gender", "sd_gender", "use_private", "use_private", "use_private", "use_private", "use_private", "use_work", "use_work", "use_work", "use_work", "use_work", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "sd", "cg", "cg", "cg", "cg", "adopter", "adopter", "adopter", "adopter", "adopter", "sd", "sd", "sd", "sd", "use", "use", "use", "use", "use", "use", "use", "use", "use", "use", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["numeric", "numeric", "character", "character", "character", "character", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "Age", "Activities with ChatGPT", "cg_act_write", "cg_act_test", "cg_act_search", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Gender", "Gender", "Gender", "Gender", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment."]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "never", "rarely", "several times a month", "several times a week", "almost daily", "never", "rarely", "several times a month", "several times a week", "almost daily", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]"]
+            }
+          ]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["vlkr_df", "tbl_df", "tbl", "data.frame"]
+        }
+      },
+      "value": [
+        {
+          "type": "double",
+          "attributes": {
+            "comment": {
+              "type": "character",
+              "attributes": {},
+              "value": ["Usage: in private context"]
+            },
+            "1": {
+              "type": "character",
+              "attributes": {},
+              "value": ["never"]
+            },
+            "2": {
+              "type": "character",
+              "attributes": {},
+              "value": ["rarely"]
+            },
+            "3": {
+              "type": "character",
+              "attributes": {},
+              "value": ["several times a month"]
+            },
+            "4": {
+              "type": "character",
+              "attributes": {},
+              "value": ["several times a week"]
+            },
+            "5": {
+              "type": "character",
+              "attributes": {},
+              "value": ["almost daily"]
+            }
+          },
+          "value": [1, 2, 3, 4, 5]
+        },
+        {
+          "type": "integer",
+          "attributes": {
+            "levels": {
+              "type": "character",
+              "attributes": {},
+              "value": ["never", "2", "3", "4", "almost daily"]
+            },
+            "class": {
+              "type": "character",
+              "attributes": {},
+              "value": ["factor"]
+            },
+            "comment": {
+              "type": "character",
+              "attributes": {},
+              "value": ["Usage: in private context"]
+            }
+          },
+          "value": [1, 2, 3, 4, 5]
+        }
+      ]
+    }
 
 # The column title is kept when values are replaced
 
-    Code
-      tab_counts(df, values)
-    Output
-      
-      
-      |VALS  |  n|    p|
-      |:-----|--:|----:|
-      |1     |  1|  33%|
-      |2     |  1|  33%|
-      |3     |  1|  33%|
-      |total |  3| 100%|
-      
-      n=3.
-      
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["VALS", "n", "p"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4]
+        },
+        "codebook": {
+          "type": "list",
+          "attributes": {
+            "names": {
+              "type": "character",
+              "attributes": {},
+              "value": ["item_name", "item_group", "item_class", "item_label", "value_name", "value_label"]
+            },
+            "row.names": {
+              "type": "integer",
+              "attributes": {},
+              "value": [1, 2, 3]
+            },
+            "class": {
+              "type": "character",
+              "attributes": {},
+              "value": ["tbl_df", "tbl", "data.frame"]
+            }
+          },
+          "value": [
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["values", "values", "values"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["values", "values", "values"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["factor", "factor", "factor"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["VALS", "VALS", "VALS"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["1", "2", "3"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["1", "2", "3"]
+            }
+          ]
+        },
+        "cases": {
+          "type": "integer",
+          "attributes": {},
+          "value": [3]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["vlkr_tbl", "tbl_df", "tbl", "data.frame"]
+        },
+        "digits": {
+          "type": "double",
+          "attributes": {},
+          "value": [0]
+        }
+      },
+      "value": [
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["1", "2", "3", "total"]
+        },
+        {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 1, 1, 3]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["33%", "33%", "33%", "100%"]
+        }
+      ]
+    }
 
 # A common prefix is removed from labels
 
@@ -348,77 +444,382 @@
 
 # Numeric values are relabeled
 
-    Code
-      data %>% labs_apply(cols = starts_with("cg_adoption_advantage"), values = list(
-        `1` = "Stimme überhaupt nicht zu", `2` = "Stimme nicht zu", `3` = "Unentschieden",
-        `4` = "Stimme zu", `5` = "Stimme voll und ganz zu")) %>% tab_counts(
-        starts_with("cg_adoption_advantage"))
-    Output
-      
-      
-      |Expectations                             | Stimme überhaupt nicht zu| Stimme nicht zu| Unentschieden| Stimme zu| Stimme voll und ganz zu|     total|
-      |:----------------------------------------|-------------------------:|---------------:|-------------:|---------:|-----------------------:|---------:|
-      |ChatGPT has clear advantages compared... |                    6% (6)|          8% (8)|      34% (34)|  37% (37)|                14% (14)| 100% (99)|
-      |Using ChatGPT brings financial benefits. |                  22% (22)|        21% (21)|      29% (29)|  21% (21)|                  6% (6)| 100% (99)|
-      |Using ChatGPT is advantageous in many... |                    6% (6)|        10% (10)|      21% (21)|  45% (45)|                17% (17)| 100% (99)|
-      |Compared to other systems, using Chat... |                    6% (6)|          4% (4)|      35% (35)|  39% (39)|                15% (15)| 100% (99)|
-      
-      n=99. 2 missing case(s) omitted.
-      
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["Expectations", "Stimme überhaupt nicht zu", "Stimme nicht zu", "Unentschieden", "Stimme zu", "Stimme voll und ganz zu", "total"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["vlkr_tbl", "tbl_df", "tbl", "data.frame"]
+        },
+        "missings": {
+          "type": "list",
+          "attributes": {
+            "names": {
+              "type": "character",
+              "attributes": {},
+              "value": ["na"]
+            }
+          },
+          "value": [
+            {
+              "type": "list",
+              "attributes": {
+                "names": {
+                  "type": "character",
+                  "attributes": {},
+                  "value": ["cols", "n", "omit"]
+                }
+              },
+              "value": [
+                {
+                  "type": "character",
+                  "attributes": {},
+                  "value": ["starts_with(\"cg_adoption_advantage\")"]
+                },
+                {
+                  "type": "integer",
+                  "attributes": {},
+                  "value": [2]
+                },
+                {
+                  "type": "logical",
+                  "attributes": {},
+                  "value": [true]
+                }
+              ]
+            }
+          ]
+        },
+        "cases": {
+          "type": "integer",
+          "attributes": {},
+          "value": [99]
+        },
+        "digits": {
+          "type": "double",
+          "attributes": {},
+          "value": [0]
+        }
+      },
+      "value": [
+        {
+          "type": "integer",
+          "attributes": {
+            "levels": {
+              "type": "character",
+              "attributes": {},
+              "value": ["ChatGPT has clear advantages compared to similar offerings.", "Using ChatGPT brings financial benefits.", "Using ChatGPT is advantageous in many tasks.", "Compared to other systems, using ChatGPT is more fun."]
+            },
+            "class": {
+              "type": "character",
+              "attributes": {},
+              "value": ["factor"]
+            }
+          },
+          "value": [1, 2, 3, 4]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["6% (6)", "22% (22)", "6% (6)", "6% (6)"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["8% (8)", "21% (21)", "10% (10)", "4% (4)"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["34% (34)", "29% (29)", "21% (21)", "35% (35)"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["37% (37)", "21% (21)", "45% (45)", "39% (39)"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["14% (14)", "6% (6)", "17% (17)", "15% (15)"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["100% (99)", "100% (99)", "100% (99)", "100% (99)"]
+        }
+      ]
+    }
 
 # Duplicate labels omit a warning
 
-    Code
-      tab_counts(data %>% labs_apply(cols = sd_gender, values = list(female = "Person",
-        male = "Person", diverse = "Divers")), sd_gender)
-    Condition
-      Warning:
-      You have duplicate labels in your columns. Set the labels with `labs_apply()`!
-    Output
-      
-      
-      |Gender  |   n|    p|
-      |:-------|---:|----:|
-      |female  |  40|  40%|
-      |male    |  60|  59%|
-      |diverse |   1|   1%|
-      |total   | 101| 100%|
-      
-      n=101.
-      
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["Gender", "n", "p"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4]
+        },
+        "codebook": {
+          "type": "list",
+          "attributes": {
+            "names": {
+              "type": "character",
+              "attributes": {},
+              "value": ["item_name", "item_group", "item_class", "item_label", "value_name", "value_label"]
+            },
+            "row.names": {
+              "type": "integer",
+              "attributes": {},
+              "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]
+            },
+            "class": {
+              "type": "character",
+              "attributes": {},
+              "value": ["tbl_df", "tbl", "data.frame"]
+            }
+          },
+          "value": [
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "sd_age", "cg_activities", "cg_act_write", "cg_act_test", "cg_act_search", "adopter", "adopter", "adopter", "adopter", "adopter", "sd_gender", "sd_gender", "sd_gender", "sd_gender", "use_private", "use_private", "use_private", "use_private", "use_private", "use_work", "use_work", "use_work", "use_work", "use_work", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "sd", "cg", "cg", "cg", "cg", "adopter", "adopter", "adopter", "adopter", "adopter", "sd", "sd", "sd", "sd", "use", "use", "use", "use", "use", "use", "use", "use", "use", "use", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["numeric", "numeric", "character", "character", "character", "character", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "Age", "Activities with ChatGPT", "cg_act_write", "cg_act_test", "cg_act_search", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Gender", "Gender", "Gender", "Gender", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment."]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "never", "rarely", "several times a month", "several times a week", "almost daily", "never", "rarely", "several times a month", "several times a week", "almost daily", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]"]
+            }
+          ]
+        },
+        "cases": {
+          "type": "integer",
+          "attributes": {},
+          "value": [101]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["vlkr_tbl", "tbl_df", "tbl", "data.frame"]
+        },
+        "digits": {
+          "type": "double",
+          "attributes": {},
+          "value": [0]
+        }
+      },
+      "value": [
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["female", "male", "diverse", "total"]
+        },
+        {
+          "type": "integer",
+          "attributes": {},
+          "value": [40, 60, 1, 101]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["40%", "59%", "1%", "100%"]
+        }
+      ]
+    }
 
 # Factor values are relabeled
 
-    Code
-      tab_counts(data %>% labs_apply(cols = sd_gender, values = list(female = "Weiblich",
-        male = "Männlich", diverse = "Divers")), sd_gender)
-    Output
-      
-      
-      |Gender   |   n|    p|
-      |:--------|---:|----:|
-      |Weiblich |  40|  40%|
-      |Männlich |  60|  59%|
-      |Divers   |   1|   1%|
-      |total    | 101| 100%|
-      
-      n=101.
-      
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["Gender", "n", "p"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4]
+        },
+        "codebook": {
+          "type": "list",
+          "attributes": {
+            "names": {
+              "type": "character",
+              "attributes": {},
+              "value": ["item_name", "item_group", "item_class", "item_label", "value_name", "value_label"]
+            },
+            "row.names": {
+              "type": "integer",
+              "attributes": {},
+              "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97]
+            },
+            "class": {
+              "type": "character",
+              "attributes": {},
+              "value": ["tbl_df", "tbl", "data.frame"]
+            }
+          },
+          "value": [
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "sd_age", "cg_activities", "cg_act_write", "cg_act_test", "cg_act_search", "adopter", "adopter", "adopter", "adopter", "adopter", "sd_gender", "sd_gender", "sd_gender", "sd_gender", "use_private", "use_private", "use_private", "use_private", "use_private", "use_work", "use_work", "use_work", "use_work", "use_work", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_01", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_02", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_03", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_advantage_04", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_01", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_02", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_03", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_fearofuse_04", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_01", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_02", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_03", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04", "cg_adoption_social_04"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "sd", "cg", "cg", "cg", "cg", "adopter", "adopter", "adopter", "adopter", "adopter", "sd", "sd", "sd", "sd", "use", "use", "use", "use", "use", "use", "use", "use", "use", "use", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg", "cg"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["numeric", "numeric", "character", "character", "character", "character", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "factor", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": ["case", "Age", "Activities with ChatGPT", "cg_act_write", "cg_act_test", "cg_act_search", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Innovator type", "Gender", "Gender", "Gender", "Gender", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Usage: in professional context", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: ChatGPT has clear advantages compared to similar offerings.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT brings financial benefits.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Using ChatGPT is advantageous in many tasks.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Compared to other systems, using ChatGPT is more fun.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: Much can go wrong when using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: There are legal issues with using ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: The security of user data is not guaranteed with ChatGPT.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: Using ChatGPT could bring personal disadvantages.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: In my environment, using ChatGPT is standard.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Almost everyone in my environment uses ChatGPT.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Not using ChatGPT is considered being an outsider.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment.", "Expectations: Using ChatGPT brings me recognition from my environment."]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9", "1", "2", "3", "4", "5", "-9"]
+            },
+            {
+              "type": "character",
+              "attributes": {},
+              "value": [null, null, null, null, null, null, "I try new offers immediately", "I try new offers rather quickly", "I wait until offers establish themselves", "I only use new offers when I have no other choice", "[no answer]", "female", "male", "diverse", "[no answer]", "never", "rarely", "several times a month", "several times a week", "almost daily", "never", "rarely", "several times a month", "several times a week", "almost daily", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]", "strongly disagree", "disagree", "neutral", "agree", "strongly agree", "[no answer]"]
+            }
+          ]
+        },
+        "cases": {
+          "type": "integer",
+          "attributes": {},
+          "value": [101]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["vlkr_tbl", "tbl_df", "tbl", "data.frame"]
+        },
+        "digits": {
+          "type": "double",
+          "attributes": {},
+          "value": [0]
+        }
+      },
+      "value": [
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["Weiblich", "Männlich", "Divers", "total"]
+        },
+        {
+          "type": "integer",
+          "attributes": {},
+          "value": [40, 60, 1, 101]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["40%", "59%", "1%", "100%"]
+        }
+      ]
+    }
 
 # Elliptical numeric values are relabeled
 
-    Code
-      codebook(testdata %>% labs_apply(cols = use_private, values = list(`1` = "never",
-        `2` = "2", `3` = "3", `4` = "4", `5` = "almost daily")), use_private)
-    Output
-      # A tibble: 5 x 6
-        item_name   item_group item_class item_label            value_name value_label
-        <chr>       <chr>      <chr>      <chr>                 <chr>      <chr>      
-      1 use_private use        numeric    Usage: in private co~ 1          never      
-      2 use_private use        numeric    Usage: in private co~ 2          2          
-      3 use_private use        numeric    Usage: in private co~ 3          3          
-      4 use_private use        numeric    Usage: in private co~ 4          4          
-      5 use_private use        numeric    Usage: in private co~ 5          almost dai~
+    {
+      "type": "list",
+      "attributes": {
+        "names": {
+          "type": "character",
+          "attributes": {},
+          "value": ["item_name", "item_group", "item_class", "item_label", "value_name", "value_label"]
+        },
+        "row.names": {
+          "type": "integer",
+          "attributes": {},
+          "value": [1, 2, 3, 4, 5]
+        },
+        "class": {
+          "type": "character",
+          "attributes": {},
+          "value": ["tbl_df", "tbl", "data.frame"]
+        }
+      },
+      "value": [
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["use_private", "use_private", "use_private", "use_private", "use_private"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["use", "use", "use", "use", "use"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["numeric", "numeric", "numeric", "numeric", "numeric"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context", "Usage: in private context"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["1", "2", "3", "4", "5"]
+        },
+        {
+          "type": "character",
+          "attributes": {},
+          "value": ["never", "2", "3", "4", "almost daily"]
+        }
+      ]
+    }
 
 # Labels are wrapped at whitespace and slashes
 
